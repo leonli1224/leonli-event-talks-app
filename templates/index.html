@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View the latest BigQuery release notes from Google Cloud. Browse features, changes, and deprecations, and share updates on X/Twitter.">
+  <title>BigQuery Release Notes Hub</title>
+  <!-- Google Fonts Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Local Styles -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Area -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <!-- Inline SVG for BigQuery logo representation -->
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>BigQuery Release Notes</h1>
+          <p class="subtitle">Stay updated with Google Cloud's data warehouse releases</p>
+        </div>
+      </div>
+      
+      <div class="controls-area">
+        <span class="status-indicator" id="status-text">Checking for updates...</span>
+        <button id="refresh-btn" class="btn btn-primary" aria-label="Refresh Release Notes">
+          <svg class="icon-spin-target" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+          </svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Loading State -->
+      <div id="loading-spinner" class="spinner-container">
+        <div class="spinner"></div>
+        <p>Fetching latest release notes...</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="error-container" class="error-container hidden">
+        <div class="error-icon">⚠️</div>
+        <h3>Failed to Load Release Notes</h3>
+        <p id="error-message">An error occurred while fetching the release notes feed.</p>
+        <button id="retry-btn" class="btn btn-secondary">Retry</button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-container" class="empty-container hidden">
+        <p>No release notes found.</p>
+      </div>
+
+      <!-- Feed Container -->
+      <div id="notes-container" class="notes-container hidden">
+        <!-- Release notes will be dynamically inserted here using secure DOM APIs -->
+      </div>
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="app-footer">
+      <p>&copy; 2026 BigQuery Release Notes Viewer. Built with Flask &amp; Vanilla Web Technologies.</p>
+    </footer>
+  </div>
+
+  <!-- Tweet Composer Modal -->
+  <div id="tweet-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Draft a Post to X / Twitter</h2>
+        <button id="modal-close-btn" class="btn-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="composer-container">
+          <div class="composer-header">
+            <span class="composer-label">What's happening?</span>
+            <span id="tweet-char-count" class="char-count">0 / 280</span>
+          </div>
+          <!-- Readonly editable div for previewing, standard textarea works best -->
+          <textarea id="tweet-preview-text" class="tweet-textarea" rows="5" maxlength="280" placeholder="Draft your tweet here..."></textarea>
+        </div>
+        <div class="modal-tips">
+          <p>⚠️ Tweeting opens a new tab via Twitter Web Intents. You can preview and edit before posting.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="tweet-copy-btn" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copy Text</span>
+        </button>
+        <button id="tweet-share-btn" class="btn btn-x-social">
+          <!-- Simple Representation of X Logo / bird -->
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>Post to X</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="toast hidden" role="alert" aria-live="polite">
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
